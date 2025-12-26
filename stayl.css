@@ -1,0 +1,107 @@
+body {
+  margin: 0;
+  height: 100vh;
+  background: #111;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+}
+
+/* القلب */
+svg {
+  width: 600px;
+  height: 600px;
+  z-index: 1;
+}
+
+.heart-path {
+  fill: none;
+  stroke: crimson;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1500;
+  stroke-dashoffset: 1500;
+  animation: draw 6s linear forwards;
+  filter: drop-shadow(0 0 12px crimson);
+}
+
+/* الاسم داخل القلب */
+.heart-text {
+  fill: gold;
+  font-size: 60px;
+  font-weight: bold;
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+
+/* النجوم الحقيقية */
+.star {
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  opacity: 0.9;
+  clip-path: polygon(
+    50% 0%, 61% 35%, 98% 35%, 
+    68% 57%, 79% 91%, 50% 70%, 
+    21% 91%, 32% 57%, 2% 35%, 
+    39% 35%
+  );
+  animation: float 2.5s infinite ease-in-out alternate;
+  filter: drop-shadow(0 0 8px currentColor);
+}
+
+/* ألوان النجوم */
+.star:nth-child(1) { background: rgb(158, 158, 154); color:rgb(158, 158, 154); }
+.star:nth-child(2) { background: red; color: red; }
+.star:nth-child(3) { background: gold; color: gold; }
+.star:nth-child(4) { background: #FFA240; color: #FFA240; }
+.star:nth-child(5) { background: gold; color: gold; }
+.star:nth-child(6) { background: green; color: green; }
+.star:nth-child(7) { background: blue; color: blue; }
+.star:nth-child(8) { background: #FF4646; color: #FF4646; }
+
+.balloon {
+  position: absolute;
+  width: 40px;
+  height: 60px;
+  background: red;          /* لون البالون */
+  border-radius: 50% 50% 50% 50%;
+  bottom: -80px;            /* تبدأ تحت الشاشة */
+  animation: rise 5s linear infinite;
+  z-index: 0;
+}
+
+/* خيط البالون */
+.balloon::after {
+  content: '';
+  position: absolute;
+  width: 2px;
+  height: 40px;
+  background: #555;
+  left: 50%;
+  top: 100%;
+  transform: translateX(-50%);
+}
+
+/* حركة تصاعد البالون */
+@keyframes rise {
+  0% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-300px) rotate(10deg); }
+  100% { transform: translateY(-600px) rotate(-10deg); }
+}
+
+
+
+/* حركة النجوم */
+@keyframes float {
+  from { transform: translateY(0) scale(1); opacity: 0.9; }
+  to { transform: translateY(-80px) scale(2); opacity: 0; }
+}
+
+/* رسم القلب */
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
+}
